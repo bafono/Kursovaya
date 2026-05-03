@@ -1,0 +1,1392 @@
+/* Корневые переменные — цвета и тени сайта */
+:root {
+    --primary: #0F4C3A;
+    --primary-dark: #0A3A2C;
+    --primary-light: #1B5E48;
+    --primary-ultra-light: #E8F5E9;
+    --secondary: #2C3E50;
+    --accent: #E67E22;
+    --accent-dark: #D35400;
+    --accent-light: #FDEBD0;
+    --dark: #1A252F;
+    --gray-dark: #34495E;
+    --gray: #5D6D7E;
+    --gray-light: #BDC3C7;
+    --gray-ultra-light: #ECF0F1;
+    --light: #F4F6F9;
+    --white: #FFFFFF;
+    --success: #27AE60;
+    --danger: #E74C3C;
+    --warning: #F39C12;
+    
+    /* Тени */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 5px 20px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.08);
+    --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+    --shadow-hover: 0 30px 40px -15px rgba(0, 0, 0, 0.15);
+    
+    /* Плавные переходы */
+    --transition-fast: 0.2s ease;
+    --transition-base: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* Сброс стилей и база */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Основные стили body */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Стили заголовков */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+/* Стили ссылок */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Стили изображений */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Контейнер — центровка с отступами */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* Адаптив контейнера для планшетов */
+@media (max-width: 992px) {
+    .container {
+        padding: 0 30px;
+    }
+}
+
+/* Адаптив контейнера для телефонов */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 20px;
+    }
+}
+
+/* Базовые стили всех кнопок */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 28px;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 8px;
+    transition: all var(--transition-base);
+    cursor: pointer;
+    border: none;
+}
+
+/* Основная зеленая кнопка */
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* Наведение на главную кнопку */
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Прозрачная кнопка с белой рамкой */
+.btn-outline-light {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+}
+
+/* Наведение на прозрачную кнопку */
+.btn-outline-light:hover {
+    background: var(--white);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* Большая кнопка */
+.btn-lg {
+    padding: 14px 36px;
+    font-size: 16px;
+}
+
+/* Панель навигации */
+.navbar {
+    background: var(--white);
+    padding: 18px 0;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Панель при прокрутке */
+.navbar.scrolled {
+    padding: 12px 0;
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.98);
+}
+
+/* Логотип и бренд */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Картинка логотипа */
+.navbar-brand img {
+    height: 42px;
+    width: auto;
+}
+
+/* Текст бренда */
+.brand-text {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+}
+
+/* Ссылки в навигации */
+.navbar-nav {
+    gap: 8px;
+}
+
+/* Оформление каждой ссылки */
+.navbar-nav .nav-link {
+    color: var(--gray-dark);
+    font-weight: 500;
+    padding: 8px 18px;
+    font-size: 15px;
+    transition: color var(--transition-fast);
+    border-radius: 6px;
+}
+
+/* Наведение на ссылки меню */
+.navbar-nav .nav-link:hover {
+    color: var(--primary);
+    background: var(--primary-ultra-light);
+}
+
+/* Главный блок-герой */
+.hero {
+    min-height: 90vh;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-top: 78px;
+}
+
+/* Контент внутри героя */
+.hero-content {
+    max-width: 700px;
+}
+
+/* Маленький бейдж в герое */
+.hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+}
+
+/* Заголовок в герое */
+.hero h1 {
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1.15;
+}
+
+/* Текст в герое */
+.hero p {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+/* Группа кнопок в герое */
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Волна внизу героя */
+.hero-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    line-height: 0;
+}
+
+/* Адаптация героя для планшетов */
+@media (max-width: 992px) {
+    .hero h1 {
+        font-size: 48px;
+    }
+    .hero {
+        min-height: 70vh;
+    }
+}
+
+/* Адаптация героя для телефонов */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 36px;
+    }
+    .hero p {
+        font-size: 16px;
+    }
+    .hero {
+        margin-top: 70px;
+        min-height: 60vh;
+        text-align: center;
+    }
+    .hero-content {
+        max-width: 100%;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+}
+
+/* Секции — отступы сверху и снизу */
+section {
+    padding: 80px 0;
+}
+
+/* Метка внутри секции */
+.section-tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 16px;
+}
+
+/* Заголовок секции */
+.section-title {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+/* Подзаголовок секции */
+.section-subtitle {
+    font-size: 18px;
+    color: var(--gray);
+    max-width: 600px;
+}
+
+/* Шапка секции с центровкой */
+.section-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+/* Нижний отступ заголовка в шапке */
+.section-header .section-title {
+    margin-bottom: 12px;
+}
+
+/* Центровка подзаголовка */
+.section-header .section-subtitle {
+    margin: 0 auto;
+}
+
+/* Адаптация секций для телефонов */
+@media (max-width: 768px) {
+    section {
+        padding: 50px 0;
+    }
+    .section-title {
+        font-size: 32px;
+    }
+    .section-subtitle {
+        font-size: 16px;
+    }
+}
+
+/* Секция О нас */
+.about {
+    background: var(--white);
+}
+
+/* Текст в секции О нас */
+.about-text {
+    font-size: 17px;
+    color: var(--gray);
+    margin-bottom: 32px;
+    line-height: 1.7;
+}
+
+/* Блок со статистикой */
+.about-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 32px;
+}
+
+/* Одна статистическая карточка */
+.stat {
+    text-align: left;
+}
+
+/* Число статистики */
+.stat-number {
+    display: block;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+}
+
+/* Подпись статистики */
+.stat-label {
+    font-size: 14px;
+    color: var(--gray);
+    font-weight: 500;
+}
+
+/* Изображение в секции О нас */
+.about-image {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Сама картинка */
+.about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform var(--transition-slow);
+}
+
+/* Эффект увеличения при наведении */
+.about-image:hover img {
+    transform: scale(1.02);
+}
+
+/* Адаптация статистики и картинки */
+@media (max-width: 992px) {
+    .about-stats {
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+    .about-image {
+        margin-top: 40px;
+    }
+}
+
+/* Секция событий */
+.events {
+    background: var(--light);
+}
+
+/* Карточка события */
+.event-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Наведение на карточку */
+.event-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Изображение в карточке */
+.event-card-image {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+}
+
+/* Стиль картинки */
+.event-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+/* Увеличение картинки при наведении */
+.event-card:hover .event-card-image img {
+    transform: scale(1.05);
+}
+
+/* Бейдж на карточке */
+.event-card-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--primary);
+    color: var(--white);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    backdrop-filter: blur(4px);
+}
+
+/* Тело карточки */
+.event-card-body {
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Заголовок карточки */
+.event-card-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+/* Описание события */
+.event-card-description {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+/* Нижняя часть карточки */
+.event-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--gray-ultra-light);
+}
+
+/* Цена события */
+.event-card-price {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+/* Кнопка лайка */
+.btn-like {
+    background: transparent;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    color: var(--gray-light);
+    font-size: 20px;
+}
+
+/* Наведение на кнопку лайка */
+.btn-like:hover {
+    background: rgba(231, 76, 60, 0.1);
+    color: var(--danger);
+    transform: scale(1.05);
+}
+
+/* Лайкнутое состояние */
+.btn-like.liked {
+    color: var(--danger);
+}
+
+/* Жирная иконка лайка */
+.btn-like.liked i {
+    font-weight: 900;
+}
+
+/* Секция галереи */
+.gallery {
+    background: var(--white);
+    padding-bottom: 80px;
+}
+
+/* Главный слайдер */
+#mainSlider {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Изображения в слайдере */
+.gallery-img {
+    height: 500px;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* Подпись к слайду */
+.carousel-caption {
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    border-radius: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 30px;
+    text-align: left;
+}
+
+/* Заголовок в подписи */
+.carousel-caption h5 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Текст в подписи */
+.carousel-caption p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* Стрелки управления слайдером */
+#mainSlider .carousel-control-prev,
+#mainSlider .carousel-control-next {
+    width: 50px;
+    height: 50px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    margin: 0 20px;
+}
+
+/* Появление стрелок при наведении */
+#mainSlider:hover .carousel-control-prev,
+#mainSlider:hover .carousel-control-next {
+    opacity: 1;
+}
+
+/* Инвертируем цвет иконок стрелок */
+#mainSlider .carousel-control-prev-icon,
+#mainSlider .carousel-control-next-icon {
+    filter: invert(1);
+}
+
+/* Индикаторы слайдера */
+#mainSlider .carousel-indicators button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin: 0 6px;
+    background: rgba(255,255,255,0.5);
+}
+
+/* Активный индикатор */
+#mainSlider .carousel-indicators .active {
+    background: var(--accent);
+    width: 24px;
+    border-radius: 6px;
+}
+
+/* Адаптация галереи для телефонов */
+@media (max-width: 768px) {
+    .gallery-img {
+        height: 300px;
+    }
+    .carousel-caption h5 {
+        font-size: 20px;
+    }
+    #mainSlider .carousel-control-prev,
+    #mainSlider .carousel-control-next {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* Секция партнеров */
+.partners {
+    background: var(--light);
+}
+
+/* Сетка партнеров */
+.partners-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 60px;
+    margin-top: 20px;
+}
+
+/* Один партнер */
+.partner-item {
+    text-align: center;
+    transition: all var(--transition-base);
+}
+
+/* Изображение партнера */
+.partner-item img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--white);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+}
+
+/* Подпись партнера */
+.partner-item span {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+    color: var(--gray-dark);
+    font-size: 14px;
+}
+
+/* Наведение на партнера */
+.partner-item:hover {
+    transform: translateY(-4px);
+}
+
+/* Рамка вокруг фото при наведении */
+.partner-item:hover img {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Адаптация партнеров для телефонов */
+@media (max-width: 768px) {
+    .partners-grid {
+        gap: 30px;
+    }
+    .partner-item img {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* Призыв к действию */
+.cta {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    text-align: center;
+    padding: 70px 0;
+}
+
+/* Контент внутри CTA */
+.cta-content h2 {
+    font-size: 36px;
+    color: var(--white);
+    margin-bottom: 16px;
+}
+
+/* Текст в CTA */
+.cta-content p {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 32px;
+}
+
+/* Форма в CTA */
+.cta-form {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+/* Поле ввода в CTA */
+.cta-form input {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    min-width: 250px;
+}
+
+/* Фокус на поле ввода */
+.cta-form input:focus {
+    box-shadow: 0 0 0 3px var(--accent);
+}
+
+/* Адаптация CTA для телефонов */
+@media (max-width: 768px) {
+    .cta-content h2 {
+        font-size: 28px;
+    }
+    .cta-form {
+        flex-direction: column;
+        align-items: center;
+    }
+    .cta-form input {
+        width: 100%;
+    }
+}
+
+/* Подвал сайта */
+footer {
+    background: var(--dark);
+    color: var(--gray-light);
+    padding: 60px 0 30px;
+}
+
+/* Сетка контента подвала */
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    margin-bottom: 40px;
+}
+
+/* Блок с брендом в подвале */
+.footer-brand img {
+    height: 50px;
+    width: auto;
+    margin-bottom: 16px;
+}
+
+/* Заголовок бренда */
+.footer-brand h3 {
+    color: var(--white);
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+/* Текст бренда */
+.footer-brand p {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* Ссылки подвала */
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+/* Колонка со ссылками */
+.footer-column h4 {
+    color: var(--white);
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* Список ссылок */
+.footer-column ul {
+    list-style: none;
+}
+
+/* Элемент списка */
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+/* Сама ссылка */
+.footer-column ul li a {
+    color: var(--gray-light);
+    transition: color var(--transition-fast);
+    font-size: 14px;
+}
+
+/* Наведение на ссылку */
+.footer-column ul li a:hover {
+    color: var(--accent);
+}
+
+/* Иконка в ссылке */
+.footer-column ul li i {
+    width: 24px;
+    color: var(--accent);
+}
+
+/* Социальные иконки */
+.social-links {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* Каждая соцссылка */
+.social-links a {
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+}
+
+/* Наведение на соцссылку */
+.social-links a:hover {
+    background: var(--accent);
+    transform: translateY(-3px);
+}
+
+/* Нижняя часть подвала */
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* Адаптация подвала для планшетов */
+@media (max-width: 992px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .footer-links {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Адаптация подвала для телефонов */
+@media (max-width: 768px) {
+    .footer-links {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .footer-brand {
+        text-align: center;
+    }
+}
+
+/* Пустое состояние (нет данных) */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--white);
+    border-radius: 16px;
+}
+
+/* Иконка пустого состояния */
+.empty-state i {
+    font-size: 48px;
+    color: var(--gray-light);
+    margin-bottom: 16px;
+}
+
+/* Текст пустого состояния */
+.empty-state p {
+    color: var(--gray);
+    font-size: 16px;
+}
+
+/* Стилизация полосы прокрутки */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+/* Дорожка скроллбара */
+::-webkit-scrollbar-track {
+    background: var(--gray-ultra-light);
+}
+
+/* Ползунок скроллбара */
+::-webkit-scrollbar-thumb {
+    background: var(--primary-light);
+    border-radius: 4px;
+}
+
+/* Ползунок при наведении */
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* Анимация появления снизу */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Анимация для карточек и партнеров */
+.event-card, .partner-item {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Задержки анимации для карточек */
+.event-card:nth-child(1) { animation-delay: 0.05s; }
+.event-card:nth-child(2) { animation-delay: 0.1s; }
+.event-card:nth-child(3) { animation-delay: 0.15s; }
+.event-card:nth-child(4) { animation-delay: 0.2s; }
+.event-card:nth-child(5) { animation-delay: 0.25s; }
+.event-card:nth-child(6) { animation-delay: 0.3s; }
+
+/* Фон для страниц логина и регистрации */
+.auth-page {
+    background: linear-gradient(135deg, #E8F5E9 0%, #F4F6F9 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Обертка для форм авторизации */
+.auth-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+/* Контейнер с формой */
+.auth-container {
+    display: flex;
+    max-width: 1100px;
+    width: 100%;
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+    transition: all 0.3s ease;
+}
+
+/* Левая панель с информацией */
+.auth-info {
+    flex: 1;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: 48px 40px;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Иконка на левой панели */
+.auth-info-icon {
+    font-size: 64px;
+    margin-bottom: 24px;
+}
+
+/* Заголовок на левой панели */
+.auth-info h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+/* Текст на левой панели */
+.auth-info p {
+    font-size: 16px;
+    line-height: 1.6;
+    opacity: 0.9;
+    margin-bottom: 32px;
+}
+
+/* Список преимуществ */
+.auth-features {
+    list-style: none;
+    margin-top: 20px;
+}
+
+/* Элемент списка преимуществ */
+.auth-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+/* Иконка в преимуществах */
+.auth-features li i {
+    width: 24px;
+    font-size: 18px;
+}
+
+/* Правая панель — форма */
+.auth-form {
+    flex: 1;
+    padding: 48px 40px;
+    background: var(--white);
+}
+
+/* Заголовок формы */
+.auth-form h3 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+/* Подзаголовок формы */
+.auth-subtitle {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+/* Группа полей формы */
+.form-group {
+    margin-bottom: 24px;
+}
+
+/* Метка поля */
+.form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-dark);
+    margin-bottom: 8px;
+}
+
+/* Обертка для инпута с иконкой */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Иконка внутри инпута */
+.input-icon {
+    position: absolute;
+    left: 16px;
+    color: var(--gray-light);
+    font-size: 16px;
+    pointer-events: none;
+    transition: all 0.2s ease;
+}
+
+/* Само поле ввода */
+.input-wrapper .form-control {
+    width: 100%;
+    padding: 14px 16px 14px 46px;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    border: 1.5px solid var(--gray-ultra-light);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    background: var(--white);
+    color: var(--dark);
+}
+
+/* Фокус на поле ввода */
+.input-wrapper .form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 76, 58, 0.1);
+}
+
+/* Меняем цвет иконки при фокусе */
+.input-wrapper .form-control:focus + .input-icon {
+    color: var(--primary);
+}
+
+/* Кнопка показа пароля */
+.password-toggle {
+    position: absolute;
+    right: 16px;
+    cursor: pointer;
+    color: var(--gray-light);
+    transition: color 0.2s ease;
+    background: none;
+    border: none;
+    font-size: 16px;
+    padding: 0;
+}
+
+/* Наведение на кнопку пароля */
+.password-toggle:hover {
+    color: var(--primary);
+}
+
+/* Кнопка входа */
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+}
+
+/* Наведение на кнопку входа */
+.btn-login:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Нижняя часть формы */
+.auth-footer {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--gray-ultra-light);
+}
+
+/* Ссылка в подвале формы */
+.auth-footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+/* Наведение на ссылку */
+.auth-footer a:hover {
+    color: var(--accent);
+}
+
+/* Кастомное уведомление */
+.alert-custom {
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+/* Иконка в уведомлении */
+.alert-custom i {
+    font-size: 18px;
+}
+
+/* Красное уведомление об ошибке */
+.alert-custom.alert-danger {
+    background: #FEF3F2;
+    border: 1px solid #FEE2E2;
+    color: var(--danger);
+}
+
+/* Зеленое уведомление об успехе */
+.alert-custom.alert-success {
+    background: #ECFDF5;
+    border: 1px solid #D1FAE5;
+    color: var(--success);
+}
+
+/* Адаптация страницы входа для планшетов */
+@media (max-width: 992px) {
+    .auth-container {
+        max-width: 600px;
+    }
+    .auth-info {
+        display: none;
+    }
+    .auth-form {
+        padding: 40px 32px;
+    }
+}
+
+/* Адаптация для телефонов */
+@media (max-width: 576px) {
+    .auth-wrapper {
+        padding: 40px 16px;
+    }
+    .auth-form {
+        padding: 32px 24px;
+    }
+    .auth-form h3 {
+        font-size: 24px;
+    }
+    .input-wrapper .form-control {
+        padding: 12px 16px 12px 42px;
+        font-size: 14px;
+    }
+    .btn-login {
+        padding: 12px;
+        font-size: 15px;
+    }
+    .auth-info-icon {
+        font-size: 48px;
+    }
+    .auth-info h2 {
+        font-size: 24px;
+    }
+}
+
+/* Адаптация для маленьких телефонов */
+@media (max-width: 380px) {
+    .auth-form {
+        padding: 24px 20px;
+    }
+    .auth-form h3 {
+        font-size: 22px;
+    }
+    .form-group {
+        margin-bottom: 18px;
+    }
+    .input-wrapper .form-control {
+        padding: 10px 16px 10px 38px;
+        font-size: 13px;
+    }
+    .input-icon {
+        left: 12px;
+        font-size: 14px;
+    }
+    .btn-login {
+        padding: 10px;
+        font-size: 14px;
+    }
+}
+
+/* Индикатор сложности пароля */
+.password-strength {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+/* Полоска сложности пароля */
+.strength-bar {
+    height: 4px;
+    background: var(--gray-ultra-light);
+    border-radius: 2px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+/* Заполнение полоски */
+.strength-bar-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+/* Слабый пароль */
+.strength-bar-fill.weak { 
+    background: var(--danger); 
+    width: 25%; 
+}
+
+/* Средний пароль */
+.strength-bar-fill.medium { 
+    background: var(--warning); 
+    width: 50%; 
+}
+
+/* Сильный пароль */
+.strength-bar-fill.strong { 
+    background: var(--success); 
+    width: 75%; 
+}
+
+/* Очень сильный пароль */
+.strength-bar-fill.very-strong { 
+    background: var(--success); 
+    width: 100%; 
+}
+
+/* Звездочка обязательного поля */
+.form-label .required {
+    color: var(--danger);
+    margin-left: 4px;
+}
+
+/* Ряд из двух полей */
+.form-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+/* Каждое поле в ряду */
+.form-row .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* Адаптация ряда для телефонов */
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+/* Ошибка в поле ввода */
+.input-wrapper .form-control.error {
+    border-color: var(--danger);
+}
+
+/* Успешное уведомление */
+.alert-custom.alert-success {
+    background: #ECFDF5;
+    border: 1px solid #D1FAE5;
+    color: var(--success);
+}
+
+/* Уведомление об ошибке */
+.alert-custom.alert-error {
+    background: #FEF3F2;
+    border: 1px solid #FEE2E2;
+    color: var(--danger);
+}
